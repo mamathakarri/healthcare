@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Life24/7 — Your 24×7 Health Companion</title>
+  <meta name="description" content="Life24/7 is a 24×7 health companion for everyone: telemedicine, reminders, records, wellness, and SOS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --bg-soft: #0f1629;
+      --text: #e9eef8;
+      --muted: #a9b3c9;
+      --brand: #48e1b8;
+      --brand-2: #4ea1ff;
+      --danger: #ff5563;
+      --card: #121a2f;
+      --ring: rgba(72,225,184,0.4);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 18px;
+      --radius-lg: 26px;
+      --gap: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; color:var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(78,161,255,0.15), transparent 60%),
+                  radial-gradient(900px 600px at 10% 10%, rgba(72,225,184,0.12), transparent 60%),
+                  var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:1200px; padding:0 20px; margin:0 auto}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:999px; border:1px solid transparent; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#04101a; font-weight:700; letter-spacing:.2px; box-shadow:var(--shadow)}
+    .btn.secondary{background:transparent; color:var(--text); border-color:#263149}
+    .btn.danger{background:var(--danger); color:white}
+    .btn:focus{outline:3px solid var(--ring); outline-offset:2px}
+    header{
+      position:sticky; top:0; z-index:40; backdrop-filter:saturate(1.3) blur(8px);
+      background:linear-gradient(0deg, rgba(11,18,32,0.6), rgba(11,18,32,0.6)); border-bottom:1px solid #1c2540;
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:42px; height:42px; border-radius:12px; background:
+        radial-gradient(60% 60% at 70% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0) 60%),
+        conic-gradient(from 210deg at 50% 50%, var(--brand), var(--brand-2));
+      box-shadow:0 6px 20px rgba(78,161,255,0.35), inset 0 0 30px rgba(255,255,255,0.2);
+    }
+    .brand h1{font-size:18px; margin:0}
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu a{padding:8px 12px; border-radius:999px}
+    .menu a:hover{background:#121a2f}
+
+    .hero{padding:64px 0 28px}
+    .hero-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:center}
+    .headline{font-size:48px; line-height:1.05; margin:0 0 14px; letter-spacing:-0.5px}
+    .sub{color:var(--muted); font-size:18px; margin:0 0 24px}
+    .hero-card{
+      background:linear-gradient(180deg, rgba(72,225,184,0.06), rgba(78,161,255,0.06)), var(--card);
+      border:1px solid #223155; padding:22px; border-radius:var(--radius-lg); box-shadow:var(--shadow)
+    }
+    .pillbar{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0}
+    .pill{padding:8px 12px; border-radius:999px; border:1px solid #223155; color:#cfe8ff; background:#0c1529}
+
+    .grid{display:grid; gap:16px}
+    .features{grid-template-columns:repeat(4,1fr)}
+    .card{background:var(--card); border:1px solid #1c2540; border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    .section{padding:42px 0}
+    .section h2{margin:0 0 12px; font-size:28px}
+    .muted{color:var(--muted)}
+
+    .forms{grid-template-columns:1fr 1fr}
+    label{display:block; font-size:14px; margin:10px 0 6px; color:#c8d5ef}
+    input, select, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid #273252; background:#0d1426; color:var(--text);
+    }
+    textarea{min-height:110px; resize:vertical}
+    form .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    form .actions{display:flex; gap:10px; align-items:center; margin-top:14px}
+
+    .banner{
+      background: linear-gradient(90deg, rgba(255,85,99,0.12), rgba(78,161,255,0.12));
+      border:1px dashed #354268; padding:16px; border-radius:16px; display:flex; align-items:center; justify-content:space-between; gap:12px
+    }
+
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .stat{padding:16px; text-align:center; background:#0d162b; border:1px solid #243154; border-radius:14px}
+    .stat .num{font-size:28px; font-weight:800}
+
+    .testimonials{grid-template-columns:repeat(3,1fr)}
+    .quote{font-style:italic; color:#dfe8ff}
+    .avatar{width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#9ad9ff,#8ff5d4)}
+
+    .footer{padding:26px 0; border-top:1px solid #1c2540; color:#b8c3dc}
+
+    /* CSS-only modal using :target */
+    #sos, #close{position:fixed; inset:0;}
+    #sos{display:none}
+    #sos:target{display:block}
+    .modal{position:fixed; inset:0; display:grid; place-items:center; background:rgba(3,8,20,0.65); padding:20px}
+    .modal-card{max-width:520px; background:var(--card); border:1px solid #2a375c; border-radius:22px; padding:20px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .forms{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr 1fr}
+      .headline{font-size:40px}
+    }
+    @media (max-width: 640px){
+      .menu{display:none}
+      .features{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      .headline{font-size:34px}
+      form .row{grid-template-columns:1fr}
+    }
+
+    /* Focus ring for keyboard users */
+    :focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+  </style>
+</head>
+<body>
+  <header aria-label="Site header">
+    <div class="container nav">
+      <div class="brand" aria-label="Life24/7 brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Life24/7</h1>
+      </div>
+      <nav class="menu" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#book">Book</a>
+        <a href="#records">Records</a>
+        <a href="#wellness">Wellness</a>
+        <a href="#contact">Contact</a>
+        <a class="btn secondary" href="#sos">SOS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="pill">❤️ Trusted by families, 24×7</p>
+          <h2 class="headline">Your health, one app. <br/>Anytime. Anywhere.</h2>
+          <p class="sub">Book doctors, store medical records, get pill reminders, and access wellness tools — all in <strong>Life24/7</strong>.</p>
+          <div class="pillbar" aria-hidden="true">
+            <span class="pill">Telemedicine</span>
+            <span class="pill">Reminders</span>
+            <span class="pill">Digital Locker</span>
+            <span class="pill">Wellness</span>
+            <span class="pill">Emergency SOS</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#book" aria-label="Book appointment">Book Appointment</a>
+            <a class="btn secondary" href="#download" aria-label="Download app">Download App</a>
+          </div>
+        </div>
+        <div class="hero-card" role="img" aria-label="Preview cards showing features">
+          <div class="grid" style="grid-template-columns:1fr 1fr; gap:14px">
+            <div class="card">
+              <h3>🩺 Consult</h3>
+              <p>Find doctors by specialty and availability. Video, audio or chat.</p>
+            </div>
+            <div class="card">
+              <h3>⏰ Pill Reminders</h3>
+              <p>Never miss a dose — set medicine schedules and alerts.</p>
+            </div>
+            <div class="card">
+              <h3>📁 Health Locker</h3>
+              <p>Securely store and share lab reports & prescriptions.</p>
+            </div>
+            <div class="card">
+              <h3>🧘 Wellness</h3>
+              <p>Guided meditation, steps & sleep tracking integrations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <h2>Everything you need to stay healthy</h2>
+        <p class="muted">A simple, secure and inclusive experience for every user.</p>
+        <div class="grid features" aria-label="Feature list">
+          <article class="card"><h3>🔎 Symptom Checker</h3><p>24×7 AI-assisted guidance for common symptoms and first aid.</p></article>
+          <article class="card"><h3>📅 Appointments</h3><p>Book slots with verified doctors in minutes.</p></article>
+          <article class="card"><h3>📦 Pharmacy</h3><p>Order medicines & schedule refills with reminders.</p></article>
+          <article class="card"><h3>🚑 Emergency</h3><p>One-tap SOS to share your live location with contacts.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forms: Appointment + Reminders -->
+    <section id="book" class="section">
+      <div class="container">
+        <h2>Book an appointment</h2>
+        <p class="muted">This is a static demo (no JavaScript required). Connect to your backend later.</p>
+        <div class="grid forms">
+          <form aria-labelledby="book-title" class="card" autocomplete="on">
+            <h3 id="book-title">🩺 Find a Doctor</h3>
+            <div class="row">
+              <div>
+                <label for="speciality">Speciality</label>
+                <select id="speciality" name="speciality" required>
+                  <option value="">Select…</option>
+                  <option>General Physician</option>
+                  <option>Cardiologist</option>
+                  <option>Pediatrician</option>
+                  <option>Dermatologist</option>
+                  <option>Psychiatrist</option>
+                </select>
+              </div>
+              <div>
+                <label for="mode">Consultation Mode</label>
+                <select id="mode" name="mode">
+                  <option>Video</option>
+                  <option>Audio</option>
+                  <option>Chat</option>
+                  <option>In‑person</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" name="date" required />
+              </div>
+              <div>
+                <label for="time">Time Slot</label>
+                <input type="time" id="time" name="time" />
+              </div>
+            </div>
+            <label for="note">Notes</label>
+            <textarea id="note" name="note" placeholder="Symptoms, prior conditions, medications…"></textarea>
+            <div class="actions">
+              <button class="btn" type="submit" aria-label="Submit appointment">Request Slot</button>
+              <span class="muted" aria-live="polite">You will receive a confirmation by email.</span>
+            </div>
+          </form>
+
+          <form class="card" aria-labelledby="reminder-title">
+            <h3 id="reminder-title">⏰ Pill Reminder</h3>
+            <div class="row">
+              <div>
+                <label for="med">Medicine Name</label>
+                <input id="med" name="medicine" placeholder="e.g., Metformin 500mg" required />
+              </div>
+              <div>
+                <label for="dose">Dose</label>
+                <input id="dose" name="dose" placeholder="e.g., 1 tablet" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="freq">Frequency</label>
+                <select id="freq" name="frequency">
+                  <option>Once daily</option>
+                  <option>Twice daily</option>
+                  <option>Every 8 hours</option>
+                  <option>Weekly</option>
+                </select>
+              </div>
+              <div>
+                <label for="start">Start Date</label>
+                <input type="date" id="start" name="start" />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn" type="submit">Save Reminder</button>
+              <label style="display:inline-flex; align-items:center; gap:8px">
+                <input type="checkbox" /> Email alerts
+              </label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Health Records -->
+    <section id="records" class="section">
+      <div class="container">
+        <div class="banner" role="region" aria-label="Security notice">
+          <div>
+            <strong>🔐 Your data is private.</strong>
+            <p class="muted" style="margin:6px 0 0">All records are encrypted-at-rest and shareable only with your consent (demo copy).</p>
+          </div>
+          <a class="btn secondary" href="#learn-security">Learn more</a>
+        </div>
+        <div class="grid forms" style="margin-top:16px">
+          <form class="card" aria-labelledby="locker-title">
+            <h3 id="locker-title">📁 Upload to Health Locker</h3>
+            <label for="file">Choose Files</label>
+            <input type="file" id="file" multiple aria-describedby="file-help" />
+            <p id="file-help" class="muted">Accepted: PDF, JPG, PNG (demo only).</p>
+            <label for="tag">Tag</label>
+            <input id="tag" placeholder="e.g., Blood Test, MRI, Prescription" />
+            <div class="actions">
+              <button class="btn" type="submit">Upload</button>
+              <a class="btn secondary" href="#">View All</a>
+            </div>
+          </form>
+          <div class="card">
+            <h3>🔎 Quick Symptom Note</h3>
+            <p class="muted">Not a diagnosis — for information only.</p>
+            <label for="sym">Describe your symptom</label>
+            <textarea id="sym" placeholder="e.g., mild fever, headache for 2 days"></textarea>
+            <div class="actions">
+              <a class="btn" href="#book">See Doctors</a>
+              <a class="btn secondary" href="#wellness">Self‑care Tips</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wellness -->
+    <section id="wellness" class="section">
+      <div class="container">
+        <h2>Wellness Tools</h2>
+        <p class="muted">Simple habits. Big change.</p>
+        <div class="grid stats" role="list">
+          <div class="stat" role="listitem"><div class="num">8k</div><div class="muted">Daily Steps</div></div>
+          <div class="stat" role="listitem"><div class="num">7.5h</div><div class="muted">Sleep Goal</div></div>
+          <div class="stat" role="listitem"><div class="num">2L</div><div class="muted">Hydration</div></div>
+          <div class="stat" role="listitem"><div class="num">10m</div><div class="muted">Meditation</div></div>
+        </div>
+        <div class="grid testimonials" style="margin-top:16px">
+          <article class="card">
+            <div style="display:flex; gap:12px; align-items:center"><div class="avatar" aria-hidden="true"></div><div><strong>Arun</strong><div class="muted">Hyderabad</div></div></div>
+            <p class="quote">“The reminders and records locker made caring for my parents so much easier.”</p>
+          </article>
+          <article class="card">
+            <div style="display:flex; gap:12px; align-items:center"><div class="avatar" aria-hidden="true"></div><div><strong>Nisha</strong><div class="muted">Bengaluru</div></div></div>
+            <p class="quote">“Booked a dermatologist in 3 minutes — smooth and simple.”</p>
+          </article>
+          <article class="card">
+            <div style="display:flex; gap:12px; align-items:center"><div class="avatar" aria-hidden="true"></div><div><strong>Rahul</strong><div class="muted">Vizag</div></div></div>
+            <p class="quote">“Clean design, love the SOS safety feature.”</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOS Modal (CSS-only) -->
+    <div id="sos">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+        <div class="modal-card">
+          <h3 id="sos-title">🚨 Emergency SOS</h3>
+          <p class="muted">This demo doesn’t place real calls. In production, trigger device dialer & share live location with contacts.</p>
+          <div class="actions">
+            <a class="btn danger" href="#close" aria-label="Call ambulance">Call Ambulance</a>
+            <a class="btn" href="#close" aria-label="Share location">Share Location</a>
+            <a class="btn secondary" href="#close" aria-label="Close">Close</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact / Footer CTA -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card" style="display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+          <div>
+            <h3>Build with us</h3>
+            <p class="muted">Hospitals, labs, and pharmacies — partner to reach everyone.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#">Partner Signup</a>
+            <a class="btn secondary" href="#">Contact Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+      <div>&copy; <span id="year">2025</span> Life24/7. All rights reserved.</div>
+      <div style="display:flex; gap:14px">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional: keep year updated without JS by server-side render later. For now, static. -->
+</body>
+</html>
